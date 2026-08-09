@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumpsum Calculator — One-Time Investment Returns with Inflation Adjustment | PaisaTools</title>
+<meta name="description" content="Free lumpsum investment calculator. See how a one-time mutual fund investment grows with compounding — including the inflation-adjusted real value of your corpus.">
+<link rel="canonical" href="https://www.paisatools.in/lumpsum-calculator.html">
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#0f172a; --muted:#5b6474; --line:#e6e9f0;
+  --brand:#4f46e5; --brand-dark:#4338ca; --brand-soft:#eef0ff;
+  --green:#059669; --green-soft:#e7f6f0; --amber:#b45309; --red:#dc2626;
+  --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.12);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%}
+.container{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* Header */
+.site-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.logo:hover{text-decoration:none}
+.logo .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a{color:var(--muted);font-weight:600;font-size:14.5px}
+.nav a:hover{color:var(--brand);text-decoration:none}
+.nav a.active{color:var(--brand)}
+
+/* Hero */
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;letter-spacing:-.5px;margin-bottom:14px}
+.hero h1 span{color:var(--brand)}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto;font-size:17px}
+.hero .trust{margin-top:18px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:13.5px;font-weight:600}
+.hero .trust span::before{content:"✓ ";color:var(--green)}
+
+/* Cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:26px 0 10px}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:block;color:var(--ink);transition:transform .15s,border-color .15s}
+.tool-card:hover{transform:translateY(-3px);border-color:var(--brand);text-decoration:none}
+.tool-card .ico{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;background:var(--brand-soft)}
+.tool-card h3{font-size:17.5px;margin-bottom:6px}
+.tool-card p{color:var(--muted);font-size:14px;line-height:1.5}
+.tool-card .go{display:inline-block;margin-top:10px;color:var(--brand);font-weight:700;font-size:13.5px}
+
+/* Page head */
+.page-head{padding:34px 0 6px}
+.page-head h1{font-size:clamp(24px,3.5vw,34px);letter-spacing:-.4px;margin-bottom:8px}
+.page-head p.sub{color:var(--muted);max-width:760px;font-size:15.5px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--muted)}
+
+/* Calculator layout */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin:22px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.panel h2{font-size:16px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:18px;font-weight:700}
+.field{margin-bottom:20px}
+.field .lab{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.field label{font-weight:600;font-size:14.5px}
+.field .val{display:flex;align-items:center;background:var(--brand-soft);border-radius:8px;padding:4px 10px;font-weight:700;color:var(--brand-dark);font-size:15px}
+.field .val input{border:none;background:transparent;font:inherit;color:inherit;width:110px;text-align:right;outline:none}
+.field .val .unit{margin-left:4px;font-size:13px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--line);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--brand);border:3px solid #fff;box-shadow:0 1px 4px rgba(15,23,42,.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--brand);border:3px solid #fff;box-shadow:0 1px 4px rgba(15,23,42,.3);cursor:pointer}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* Segmented control */
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-bottom:18px}
+.seg button{border:none;background:transparent;padding:8px 16px;border-radius:8px;font:inherit;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--brand);box-shadow:var(--shadow)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--line);background:#fff;padding:7px 14px;border-radius:99px;font:inherit;font-weight:700;font-size:13.5px;color:var(--muted);cursor:pointer}
+.chips button.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+
+/* Results */
+.results .stat{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line)}
+.results .stat:last-of-type{border-bottom:none}
+.results .stat .k{color:var(--muted);font-size:14.5px;font-weight:600}
+.results .stat .v{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.results .stat .v.big{font-size:24px;color:var(--brand-dark)}
+.results .stat .v.good{color:var(--green)}
+.results .stat .v.bad{color:var(--red)}
+.verdict{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--green-soft);color:#065f46;font-weight:700;font-size:14.5px;text-align:center}
+
+/* Donut */
+.viz{display:flex;align-items:center;gap:22px;margin:6px 0 16px}
+.donut{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--brand) 0 60%,var(--green) 60% 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.donut .hole{width:96px;height:96px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.donut .hole b{font-size:18px}
+.donut .hole span{font-size:11px;color:var(--muted)}
+.legend{font-size:13.5px}
+.legend div{display:flex;align-items:center;gap:8px;margin:7px 0;color:var(--muted);font-weight:600}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.legend .c1{background:var(--brand)}
+.legend .c2{background:var(--green)}
+
+/* Tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.tbl th,.tbl td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{background:var(--bg);font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.tbl-wrap{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+
+/* Content & FAQ */
+.content{max-width:800px;margin:30px auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.content h2{font-size:22px;margin:22px 0 10px;letter-spacing:-.3px}
+.content h2:first-child{margin-top:0}
+.content h3{font-size:17px;margin:18px 0 8px}
+.content p,.content li{color:#334155;font-size:15.5px;margin-bottom:10px}
+.content ul,.content ol{padding-left:22px;margin-bottom:12px}
+.content .formula{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;margin:12px 0;overflow-x:auto}
+.faq details{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fff}
+.faq summary{padding:14px 16px;font-weight:700;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::after{content:"+";font-size:20px;color:var(--muted)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 16px 14px;color:#334155;font-size:14.5px}
+
+/* Ads */
+.ad-slot{background:repeating-linear-gradient(45deg,#fafbfe,#fafbfe 12px,#f3f5fa 12px,#f3f5fa 24px);border:1px dashed #cdd4e0;border-radius:10px;min-height:100px;display:flex;align-items:center;justify-content:center;color:#9aa3b2;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:26px 0}
+
+/* Related */
+.related{margin:30px 0}
+.related h2{font-size:20px;margin-bottom:14px}
+.related .grid{margin-top:0}
+
+/* CTA strip */
+.cta-strip{background:linear-gradient(135deg,var(--brand),#7c3aed);border-radius:var(--radius);padding:28px;color:#fff;text-align:center;margin:34px 0}
+.cta-strip h2{font-size:22px;margin-bottom:6px}
+.cta-strip p{opacity:.9;font-size:14.5px;margin-bottom:14px}
+.btn{display:inline-block;background:#fff;color:var(--brand-dark);font-weight:800;padding:11px 22px;border-radius:10px;font-size:14.5px}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+
+/* Footer */
+.site-footer{background:#0f172a;color:#94a3b8;margin-top:56px;padding:40px 0 26px;font-size:14px}
+.site-footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:26px;margin-bottom:26px}
+.site-footer h4{color:#fff;font-size:14px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.6px}
+.site-footer a{color:#94a3b8;display:block;margin-bottom:8px}
+.site-footer a:hover{color:#fff;text-decoration:none}
+.site-footer .fine{border-top:1px solid #1e293b;padding-top:18px;font-size:12.5px;line-height:1.7;color:#64748b}
+.site-footer .logo{color:#fff;margin-bottom:10px}
+
+/* Utility */
+.mt0{margin-top:0}.tc{text-align:center}
+.notice{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:12px 14px;font-size:13.5px;margin:14px 0}
+
+@media(max-width:860px){
+  .calc{grid-template-columns:1fr}
+  .site-footer .cols{grid-template-columns:1fr 1fr}
+  .nav{gap:14px}
+  .nav a.hide-m{display:none}
+  .viz{justify-content:center}
+}
+</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial'>₹</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is lumpsum return calculated?","acceptedAnswer":{"@type":"Answer","text":"Compound interest: FV = P × (1 + r)^t. ₹1 lakh at 12% for 10 years grows to about ₹3.1 lakh. The calculator also shows the inflation-adjusted value so you know its real purchasing power."}},
+{"@type":"Question","name":"What does inflation-adjusted value mean?","acceptedAnswer":{"@type":"Answer","text":"It converts the future corpus into today's purchasing power: Real value = FV ÷ (1 + inflation)^t. ₹3.1 lakh in 10 years at 6% inflation buys what ₹1.73 lakh buys today."}},
+{"@type":"Question","name":"Should I invest a lumpsum at once or via STP?","acceptedAnswer":{"@type":"Answer","text":"Investing at once wins in rising markets, but staggering through an STP over 6-12 months reduces regret risk if the market falls. Many investors deploy 40-50% upfront and stagger the rest."}}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html"><span class="mark">₹</span>PaisaTools</a>
+    <nav class="nav">
+      <a href="index.html">Calculators</a>
+      <a href="guide-sip-vs-lumpsum.html" class="hide-m">Guides</a>
+      <a href="about.html" class="hide-m">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <div class="crumb"><a href="index.html">Home</a> › Lumpsum Calculator</div>
+    <h1>Lumpsum Calculator</h1>
+    <p class="sub">See what a one-time investment becomes — in future rupees and in today's purchasing power.</p>
+  </div>
+
+  <div class="calc">
+    <div class="panel">
+      <h2>Investment Details</h2>
+      <div class="field">
+        <div class="lab"><label for="pN">One-time investment</label><span class="val">₹&nbsp;<input id="pN" type="text" inputmode="numeric" value="100000"></span></div>
+        <input type="range" id="pR" min="10000" max="10000000" step="10000" value="100000">
+      </div>
+      <div class="field">
+        <div class="lab"><label for="rN">Expected annual return</label><span class="val"><input id="rN" type="text" inputmode="decimal" value="12"><span class="unit">%</span></span></div>
+        <input type="range" id="rR" min="1" max="30" step="0.5" value="12">
+      </div>
+      <div class="field">
+        <div class="lab"><label for="yN">Time period</label><span class="val"><input id="yN" type="text" inputmode="numeric" value="10"><span class="unit">Yr</span></span></div>
+        <input type="range" id="yR" min="1" max="40" step="1" value="10">
+      </div>
+      <div class="field">
+        <div class="lab"><label for="iN">Assumed inflation</label><span class="val"><input id="iN" type="text" inputmode="decimal" value="6"><span class="unit">%</span></span></div>
+        <input type="range" id="iR" min="0" max="12" step="0.5" value="6">
+        <div class="hint">India's long-term CPI inflation averages ~5–6%.</div>
+      </div>
+    </div>
+
+    <div class="panel results">
+      <h2>Results</h2>
+      <div class="viz">
+        <div class="donut" id="donut"><div class="hole"><b>—</b><span>growth</span></div></div>
+        <div class="legend">
+          <div><i class="c1"></i> Invested</div>
+          <div><i class="c2"></i> Growth</div>
+        </div>
+      </div>
+      <div class="stat"><span class="k">Invested amount</span><span class="v" id="oP">—</span></div>
+      <div class="stat"><span class="k">Wealth gained</span><span class="v good" id="oG">—</span></div>
+      <div class="stat"><span class="k">Future value</span><span class="v big" id="oFV">—</span></div>
+      <div class="stat"><span class="k">Real value (today's money)</span><span class="v" id="oReal">—</span></div>
+      <div class="verdict" id="oNote"></div>
+    </div>
+  </div>
+
+  <!-- AD SLOT: paste AdSense unit here after approval -->
+  <div class="ad-slot">Advertisement</div>
+
+  <div class="content">
+    <h2>The two formulas that matter</h2>
+    <div class="formula">Future value: FV = P × (1 + r)ᵗ<br>Real value: RV = FV ÷ (1 + inflation)ᵗ</div>
+    <p>Most calculators stop at the first formula and show you an exciting big number. The second one tells the truth: at 6% inflation, prices double roughly every 12 years, so ₹31 lakh two decades from now is not today's ₹31 lakh. Planning with real values keeps retirement and education goals honest.</p>
+    <h3>Rule of 72</h3>
+    <p>Divide 72 by your return rate to estimate doubling time: at 12%, money doubles every ~6 years; at 7% (FD), every ~10.3 years; inflation at 6% halves purchasing power every ~12 years.</p>
+  </div>
+
+  <div class="content faq">
+    <h2>Lumpsum FAQs</h2>
+    <details><summary>Lumpsum or SIP — which gives higher returns?</summary><p>Mathematically, lumpsum wins in steadily rising markets because your full money compounds longer. SIP wins in volatile or falling markets. See our detailed <a href="guide-sip-vs-lumpsum.html">SIP vs Lumpsum comparison</a>.</p></details>
+    <details><summary>Where should I park a lumpsum before deploying it?</summary><p>Liquid funds or short-duration FDs are common parking spots while staggering into equity via STP over 6–12 months.</p></details>
+    <details><summary>How are lumpsum equity returns taxed?</summary><p>Equity funds held over 1 year: 12.5% LTCG tax on gains above ₹1.25 lakh/year. Under 1 year: 20% STCG.</p></details>
+  </div>
+
+  <div class="related">
+    <h2>Related calculators</h2>
+    <div class="grid">
+      <a class="tool-card" href="sip-calculator.html"><h3>📈 SIP Calculator</h3><p>Monthly investing with step-up.</p></a>
+      <a class="tool-card" href="fd-calculator.html"><h3>🏦 FD Calculator</h3><p>The guaranteed-return alternative.</p></a>
+      <a class="tool-card" href="ppf-calculator.html"><h3>🛡️ PPF Calculator</h3><p>Tax-free compounding at 7.1%.</p></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div><a class="logo" href="index.html"><span class="mark">₹</span>PaisaTools</a><p>Free financial calculators for India.</p></div>
+      <div><h4>Calculators</h4><a href="sip-calculator.html">SIP Calculator</a><a href="emi-calculator.html">EMI Calculator</a><a href="income-tax-calculator.html">Income Tax</a><a href="gst-calculator.html">GST Calculator</a></div>
+      <div><h4>More Tools</h4><a href="fd-calculator.html">FD Calculator</a><a href="ppf-calculator.html">PPF Calculator</a><a href="lumpsum-calculator.html">Lumpsum Calculator</a><a href="guide-sip-vs-lumpsum.html">Guides</a></div>
+      <div><h4>Company</h4><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy-policy.html">Privacy Policy</a><a href="disclaimer.html">Disclaimer &amp; Terms</a></div>
+    </div>
+    <div class="fine">© 2026 Saksham Gangrade · PaisaTools (open source, MIT). Estimates only — markets carry risk; past returns don't guarantee future results.</div>
+  </div>
+</footer>
+
+<script>
+/* PaisaTools shared helpers */
+function fmtINR(n, dec = 0) {
+  if (!isFinite(n)) return "—";
+  return "₹" + Math.round(n).toLocaleString("en-IN", { maximumFractionDigits: dec });
+}
+function fmtNum(n, dec = 0) {
+  return n.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+/* Sync a number input inside .val with a range slider; call cb on change */
+function bindPair(numId, rangeId, cb) {
+  const num = document.getElementById(numId), rng = document.getElementById(rangeId);
+  const clamp = v => Math.min(Math.max(v, +rng.min), +rng.max);
+  rng.addEventListener("input", () => { num.value = rng.value; cb(); });
+  num.addEventListener("input", () => {
+    const v = parseFloat(num.value);
+    if (!isNaN(v)) { rng.value = clamp(v); cb(); }
+  });
+  num.addEventListener("blur", () => {
+    const v = parseFloat(num.value);
+    num.value = isNaN(v) ? rng.value : clamp(v);
+    rng.value = num.value; cb();
+  });
+}
+/* Update donut chart: el id, pct of first color (0-100), center label lines */
+function setDonut(id, pct, bigText, smallText) {
+  const d = document.getElementById(id);
+  pct = Math.min(Math.max(pct, 0), 100);
+  d.style.background = `conic-gradient(var(--brand) 0 ${pct}%, var(--green) ${pct}% 100%)`;
+  d.querySelector("b").textContent = bigText;
+  d.querySelector("span").textContent = smallText;
+}
+function $(id) { return document.getElementById(id); }
+/* Segmented controls: container id, callback(value) */
+function bindSeg(id, cb) {
+  const seg = document.getElementById(id);
+  seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); cb(b.dataset.v);
+  }));
+}
+</script>
+<script>
+function calc(){
+  const P=parseFloat($("pN").value)||0, r=(parseFloat($("rN").value)||0)/100,
+        t=parseFloat($("yN").value)||0, inf=(parseFloat($("iN").value)||0)/100;
+  const FV=P*Math.pow(1+r,t), RV=FV/Math.pow(1+inf,t), G=FV-P;
+  $("oP").textContent=fmtINR(P);
+  $("oG").textContent=fmtINR(G);
+  $("oFV").textContent=fmtINR(FV);
+  $("oReal").textContent=fmtINR(RV);
+  const pct=FV>0?P/FV*100:100;
+  setDonut("donut",pct,(FV/Math.max(P,1)).toFixed(1)+"×","multiplier");
+  $("oNote").textContent=`${fmtINR(FV)} then ≈ ${fmtINR(RV)} in today's purchasing power`;
+}
+bindPair("pN","pR",calc);bindPair("rN","rR",calc);bindPair("yN","yR",calc);bindPair("iN","iR",calc);
+calc();
+</script>
+</body>
+</html>

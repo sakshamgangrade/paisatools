@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SIP Calculator — Calculate Mutual Fund SIP Returns Online (with Step-Up) | PaisaTools</title>
+<meta name="description" content="Free SIP calculator with annual step-up. See the maturity value, total invested and wealth gained on your monthly mutual fund SIP. Instant, accurate, no signup.">
+<link rel="canonical" href="https://www.paisatools.in/sip-calculator.html">
+<style>
+:root{
+  --bg:#f6f7fb; --card:#ffffff; --ink:#0f172a; --muted:#5b6474; --line:#e6e9f0;
+  --brand:#4f46e5; --brand-dark:#4338ca; --brand-soft:#eef0ff;
+  --green:#059669; --green-soft:#e7f6f0; --amber:#b45309; --red:#dc2626;
+  --radius:14px; --shadow:0 1px 2px rgba(15,23,42,.05),0 8px 24px -12px rgba(15,23,42,.12);
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%}
+.container{max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* Header */
+.site-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.site-header .container{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;color:var(--ink);text-decoration:none}
+.logo:hover{text-decoration:none}
+.logo .mark{width:32px;height:32px;border-radius:9px;background:linear-gradient(135deg,var(--brand),#7c3aed);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:700}
+.nav{display:flex;gap:22px;align-items:center}
+.nav a{color:var(--muted);font-weight:600;font-size:14.5px}
+.nav a:hover{color:var(--brand);text-decoration:none}
+.nav a.active{color:var(--brand)}
+
+/* Hero */
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:clamp(28px,4.5vw,44px);line-height:1.15;letter-spacing:-.5px;margin-bottom:14px}
+.hero h1 span{color:var(--brand)}
+.hero p{color:var(--muted);max-width:620px;margin:0 auto;font-size:17px}
+.hero .trust{margin-top:18px;display:flex;gap:18px;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:13.5px;font-weight:600}
+.hero .trust span::before{content:"✓ ";color:var(--green)}
+
+/* Cards grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin:26px 0 10px}
+.tool-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);display:block;color:var(--ink);transition:transform .15s,border-color .15s}
+.tool-card:hover{transform:translateY(-3px);border-color:var(--brand);text-decoration:none}
+.tool-card .ico{width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:12px;background:var(--brand-soft)}
+.tool-card h3{font-size:17.5px;margin-bottom:6px}
+.tool-card p{color:var(--muted);font-size:14px;line-height:1.5}
+.tool-card .go{display:inline-block;margin-top:10px;color:var(--brand);font-weight:700;font-size:13.5px}
+
+/* Page head */
+.page-head{padding:34px 0 6px}
+.page-head h1{font-size:clamp(24px,3.5vw,34px);letter-spacing:-.4px;margin-bottom:8px}
+.page-head p.sub{color:var(--muted);max-width:760px;font-size:15.5px}
+.crumb{font-size:13px;color:var(--muted);margin-bottom:10px}
+.crumb a{color:var(--muted)}
+
+/* Calculator layout */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;margin:22px 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.panel h2{font-size:16px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);margin-bottom:18px;font-weight:700}
+.field{margin-bottom:20px}
+.field .lab{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.field label{font-weight:600;font-size:14.5px}
+.field .val{display:flex;align-items:center;background:var(--brand-soft);border-radius:8px;padding:4px 10px;font-weight:700;color:var(--brand-dark);font-size:15px}
+.field .val input{border:none;background:transparent;font:inherit;color:inherit;width:110px;text-align:right;outline:none}
+.field .val .unit{margin-left:4px;font-size:13px;font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:6px;background:var(--line);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:20px;height:20px;border-radius:50%;background:var(--brand);border:3px solid #fff;box-shadow:0 1px 4px rgba(15,23,42,.3);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border-radius:50%;background:var(--brand);border:3px solid #fff;box-shadow:0 1px 4px rgba(15,23,42,.3);cursor:pointer}
+.hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+/* Segmented control */
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:4px;gap:4px;margin-bottom:18px}
+.seg button{border:none;background:transparent;padding:8px 16px;border-radius:8px;font:inherit;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer}
+.seg button.on{background:#fff;color:var(--brand);box-shadow:var(--shadow)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips button{border:1.5px solid var(--line);background:#fff;padding:7px 14px;border-radius:99px;font:inherit;font-weight:700;font-size:13.5px;color:var(--muted);cursor:pointer}
+.chips button.on{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+
+/* Results */
+.results .stat{display:flex;justify-content:space-between;align-items:baseline;padding:11px 0;border-bottom:1px dashed var(--line)}
+.results .stat:last-of-type{border-bottom:none}
+.results .stat .k{color:var(--muted);font-size:14.5px;font-weight:600}
+.results .stat .v{font-weight:800;font-size:17px;font-variant-numeric:tabular-nums}
+.results .stat .v.big{font-size:24px;color:var(--brand-dark)}
+.results .stat .v.good{color:var(--green)}
+.results .stat .v.bad{color:var(--red)}
+.verdict{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--green-soft);color:#065f46;font-weight:700;font-size:14.5px;text-align:center}
+
+/* Donut */
+.viz{display:flex;align-items:center;gap:22px;margin:6px 0 16px}
+.donut{width:150px;height:150px;border-radius:50%;background:conic-gradient(var(--brand) 0 60%,var(--green) 60% 100%);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.donut .hole{width:96px;height:96px;border-radius:50%;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.donut .hole b{font-size:18px}
+.donut .hole span{font-size:11px;color:var(--muted)}
+.legend{font-size:13.5px}
+.legend div{display:flex;align-items:center;gap:8px;margin:7px 0;color:var(--muted);font-weight:600}
+.legend i{width:12px;height:12px;border-radius:4px;display:inline-block}
+.legend .c1{background:var(--brand)}
+.legend .c2{background:var(--green)}
+
+/* Tables */
+.tbl{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.tbl th,.tbl td{padding:9px 10px;text-align:right;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.tbl th:first-child,.tbl td:first-child{text-align:left}
+.tbl th{background:var(--bg);font-size:12.5px;text-transform:uppercase;letter-spacing:.4px;color:var(--muted)}
+.tbl-wrap{max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+
+/* Content & FAQ */
+.content{max-width:800px;margin:30px auto;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+.content h2{font-size:22px;margin:22px 0 10px;letter-spacing:-.3px}
+.content h2:first-child{margin-top:0}
+.content h3{font-size:17px;margin:18px 0 8px}
+.content p,.content li{color:#334155;font-size:15.5px;margin-bottom:10px}
+.content ul,.content ol{padding-left:22px;margin-bottom:12px}
+.content .formula{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:14px;margin:12px 0;overflow-x:auto}
+.faq details{border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:#fff}
+.faq summary{padding:14px 16px;font-weight:700;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+.faq summary::after{content:"+";font-size:20px;color:var(--muted)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 16px 14px;color:#334155;font-size:14.5px}
+
+/* Ads */
+.ad-slot{background:repeating-linear-gradient(45deg,#fafbfe,#fafbfe 12px,#f3f5fa 12px,#f3f5fa 24px);border:1px dashed #cdd4e0;border-radius:10px;min-height:100px;display:flex;align-items:center;justify-content:center;color:#9aa3b2;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin:26px 0}
+
+/* Related */
+.related{margin:30px 0}
+.related h2{font-size:20px;margin-bottom:14px}
+.related .grid{margin-top:0}
+
+/* CTA strip */
+.cta-strip{background:linear-gradient(135deg,var(--brand),#7c3aed);border-radius:var(--radius);padding:28px;color:#fff;text-align:center;margin:34px 0}
+.cta-strip h2{font-size:22px;margin-bottom:6px}
+.cta-strip p{opacity:.9;font-size:14.5px;margin-bottom:14px}
+.btn{display:inline-block;background:#fff;color:var(--brand-dark);font-weight:800;padding:11px 22px;border-radius:10px;font-size:14.5px}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+
+/* Footer */
+.site-footer{background:#0f172a;color:#94a3b8;margin-top:56px;padding:40px 0 26px;font-size:14px}
+.site-footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:26px;margin-bottom:26px}
+.site-footer h4{color:#fff;font-size:14px;margin-bottom:12px;text-transform:uppercase;letter-spacing:.6px}
+.site-footer a{color:#94a3b8;display:block;margin-bottom:8px}
+.site-footer a:hover{color:#fff;text-decoration:none}
+.site-footer .fine{border-top:1px solid #1e293b;padding-top:18px;font-size:12.5px;line-height:1.7;color:#64748b}
+.site-footer .logo{color:#fff;margin-bottom:10px}
+
+/* Utility */
+.mt0{margin-top:0}.tc{text-align:center}
+.notice{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:12px 14px;font-size:13.5px;margin:14px 0}
+
+@media(max-width:860px){
+  .calc{grid-template-columns:1fr}
+  .site-footer .cols{grid-template-columns:1fr 1fr}
+  .nav{gap:14px}
+  .nav a.hide-m{display:none}
+  .viz{justify-content:center}
+}
+</style>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='68' font-size='55' text-anchor='middle' fill='white' font-family='Arial'>₹</text></svg>">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How is SIP return calculated?","acceptedAnswer":{"@type":"Answer","text":"SIP maturity uses compound interest on every monthly instalment: FV = P × [((1+i)^n − 1)/i] × (1+i), where P is the monthly SIP, i the monthly rate (annual return ÷ 12) and n the number of months."}},
+{"@type":"Question","name":"What is a step-up SIP?","acceptedAnswer":{"@type":"Answer","text":"A step-up (top-up) SIP increases your monthly instalment by a fixed percentage every year, typically 5–10%, matching salary growth. A 10% annual step-up can nearly double your final corpus over 20 years."}},
+{"@type":"Question","name":"What return should I assume for equity mutual funds?","acceptedAnswer":{"@type":"Answer","text":"Indian equity funds have historically delivered around 10–14% annually over 10+ year periods. Using 12% is a common planning assumption; conservative planners use 10%."}}]}
+</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <a class="logo" href="index.html"><span class="mark">₹</span>PaisaTools</a>
+    <nav class="nav">
+      <a href="index.html">Calculators</a>
+      <a href="guide-sip-vs-lumpsum.html" class="hide-m">Guides</a>
+      <a href="about.html" class="hide-m">About</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <div class="crumb"><a href="index.html">Home</a> › SIP Calculator</div>
+    <h1>SIP Calculator</h1>
+    <p class="sub">Calculate the future value of your monthly mutual fund SIP — including an optional annual step-up. Adjust the sliders and results update instantly.</p>
+  </div>
+
+  <div class="calc">
+    <div class="panel">
+      <h2>Your SIP Details</h2>
+      <div class="field">
+        <div class="lab"><label for="pN">Monthly investment</label><span class="val">₹&nbsp;<input id="pN" type="text" inputmode="numeric" value="10000"></span></div>
+        <input type="range" id="pR" min="500" max="200000" step="500" value="10000">
+      </div>
+      <div class="field">
+        <div class="lab"><label for="rN">Expected annual return</label><span class="val"><input id="rN" type="text" inputmode="decimal" value="12"><span class="unit">%</span></span></div>
+        <input type="range" id="rR" min="1" max="30" step="0.5" value="12">
+        <div class="hint">Equity funds: 10–14% long-term historical. Debt funds: 6–8%.</div>
+      </div>
+      <div class="field">
+        <div class="lab"><label for="yN">Time period</label><span class="val"><input id="yN" type="text" inputmode="numeric" value="10"><span class="unit">Yr</span></span></div>
+        <input type="range" id="yR" min="1" max="40" step="1" value="10">
+      </div>
+      <div class="field">
+        <div class="lab"><label for="sN">Annual step-up (optional)</label><span class="val"><input id="sN" type="text" inputmode="decimal" value="0"><span class="unit">%</span></span></div>
+        <input type="range" id="sR" min="0" max="25" step="1" value="0">
+        <div class="hint">Increase your SIP every year as your income grows. Try 10%.</div>
+      </div>
+    </div>
+
+    <div class="panel results">
+      <h2>Results</h2>
+      <div class="viz">
+        <div class="donut" id="donut"><div class="hole"><b>—</b><span>returns</span></div></div>
+        <div class="legend">
+          <div><i class="c1"></i> Amount invested</div>
+          <div><i class="c2"></i> Wealth gained</div>
+        </div>
+      </div>
+      <div class="stat"><span class="k">Total invested</span><span class="v" id="oInv">—</span></div>
+      <div class="stat"><span class="k">Wealth gained</span><span class="v good" id="oGain">—</span></div>
+      <div class="stat"><span class="k">Maturity value</span><span class="v big" id="oFV">—</span></div>
+      <div class="verdict" id="oNote"></div>
+    </div>
+  </div>
+
+  <!-- AD SLOT: paste AdSense unit here after approval -->
+  <div class="ad-slot">Advertisement</div>
+
+  <div class="content">
+    <h2>How this SIP calculator works</h2>
+    <p>A Systematic Investment Plan (SIP) invests a fixed amount into a mutual fund every month. Each instalment compounds until maturity, so earlier instalments grow the most. The standard formula for a regular SIP is:</p>
+    <div class="formula">FV = P × [ ((1 + i)ⁿ − 1) ÷ i ] × (1 + i)<br>where P = monthly SIP, i = annual return ÷ 12, n = months</div>
+    <p>With a step-up, your instalment rises by the chosen percentage every 12 months; this calculator compounds each month individually, so step-up results are exact rather than approximated.</p>
+    <h3>Example</h3>
+    <p>₹10,000 per month for 10 years at 12% grows to about <strong>₹23.2 lakh</strong> on a total investment of ₹12 lakh — wealth gain of ₹11.2 lakh. Add a 10% annual step-up and the corpus jumps to roughly ₹32 lakh.</p>
+    <h3>Tips to get realistic numbers</h3>
+    <ul>
+      <li>Use 10–12% for equity funds over 10+ years, not last year's bull-run return.</li>
+      <li>Returns are not guaranteed — SIPs reduce timing risk, not market risk.</li>
+      <li>Inflation of ~6% means ₹23 lakh in 10 years buys what ~₹13 lakh buys today. See the <a href="lumpsum-calculator.html">lumpsum calculator</a> for inflation-adjusted values.</li>
+    </ul>
+  </div>
+
+  <div class="content faq">
+    <h2>SIP Calculator FAQs</h2>
+    <details><summary>How is SIP return calculated?</summary><p>Every monthly instalment earns compound interest for the months it stays invested. The combined maturity of all instalments is your SIP future value — the formula shown above.</p></details>
+    <details><summary>What is a step-up SIP and is it worth it?</summary><p>A step-up SIP raises your instalment by a fixed percentage each year (say 10%), tracking your salary hikes. Over 20 years, a 10% step-up can nearly double your final corpus versus a flat SIP.</p></details>
+    <details><summary>Is SIP better than a lumpsum investment?</summary><p>SIP wins when markets are volatile or falling (rupee-cost averaging); lumpsum wins in steadily rising markets. If you have a large amount idle, many investors split it: invest part as lumpsum and stagger the rest. Read our full <a href="guide-sip-vs-lumpsum.html">SIP vs Lumpsum guide</a>.</p></details>
+    <details><summary>Are SIP returns taxable?</summary><p>Yes. For equity funds, long-term gains (held &gt;1 year) above ₹1.25 lakh per year are taxed at 12.5%; short-term gains at 20%. Each SIP instalment has its own holding period.</p></details>
+  </div>
+
+  <div class="related">
+    <h2>Related calculators</h2>
+    <div class="grid">
+      <a class="tool-card" href="lumpsum-calculator.html"><h3>💰 Lumpsum Calculator</h3><p>One-time investment growth with inflation adjustment.</p></a>
+      <a class="tool-card" href="ppf-calculator.html"><h3>🛡️ PPF Calculator</h3><p>Guaranteed, tax-free corpus at 7.1%.</p></a>
+      <a class="tool-card" href="income-tax-calculator.html"><h3>🧾 Income Tax Calculator</h3><p>New vs old regime for FY 2026-27.</p></a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <a class="logo" href="index.html"><span class="mark">₹</span>PaisaTools</a>
+        <p>Free financial calculators for India.</p>
+      </div>
+      <div>
+        <h4>Calculators</h4>
+        <a href="sip-calculator.html">SIP Calculator</a>
+        <a href="emi-calculator.html">EMI Calculator</a>
+        <a href="income-tax-calculator.html">Income Tax</a>
+        <a href="gst-calculator.html">GST Calculator</a>
+      </div>
+      <div>
+        <h4>More Tools</h4>
+        <a href="fd-calculator.html">FD Calculator</a>
+        <a href="ppf-calculator.html">PPF Calculator</a>
+        <a href="lumpsum-calculator.html">Lumpsum Calculator</a>
+        <a href="guide-sip-vs-lumpsum.html">Guides</a>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+        <a href="privacy-policy.html">Privacy Policy</a>
+        <a href="disclaimer.html">Disclaimer &amp; Terms</a>
+      </div>
+    </div>
+    <div class="fine">© 2026 Saksham Gangrade · PaisaTools (open source, MIT). Estimates only — not investment advice. Mutual fund investments are subject to market risks.</div>
+  </div>
+</footer>
+
+<script>
+/* PaisaTools shared helpers */
+function fmtINR(n, dec = 0) {
+  if (!isFinite(n)) return "—";
+  return "₹" + Math.round(n).toLocaleString("en-IN", { maximumFractionDigits: dec });
+}
+function fmtNum(n, dec = 0) {
+  return n.toLocaleString("en-IN", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+/* Sync a number input inside .val with a range slider; call cb on change */
+function bindPair(numId, rangeId, cb) {
+  const num = document.getElementById(numId), rng = document.getElementById(rangeId);
+  const clamp = v => Math.min(Math.max(v, +rng.min), +rng.max);
+  rng.addEventListener("input", () => { num.value = rng.value; cb(); });
+  num.addEventListener("input", () => {
+    const v = parseFloat(num.value);
+    if (!isNaN(v)) { rng.value = clamp(v); cb(); }
+  });
+  num.addEventListener("blur", () => {
+    const v = parseFloat(num.value);
+    num.value = isNaN(v) ? rng.value : clamp(v);
+    rng.value = num.value; cb();
+  });
+}
+/* Update donut chart: el id, pct of first color (0-100), center label lines */
+function setDonut(id, pct, bigText, smallText) {
+  const d = document.getElementById(id);
+  pct = Math.min(Math.max(pct, 0), 100);
+  d.style.background = `conic-gradient(var(--brand) 0 ${pct}%, var(--green) ${pct}% 100%)`;
+  d.querySelector("b").textContent = bigText;
+  d.querySelector("span").textContent = smallText;
+}
+function $(id) { return document.getElementById(id); }
+/* Segmented controls: container id, callback(value) */
+function bindSeg(id, cb) {
+  const seg = document.getElementById(id);
+  seg.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    seg.querySelectorAll("button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on"); cb(b.dataset.v);
+  }));
+}
+</script>
+<script>
+function calc(){
+  const P=parseFloat($("pN").value)||0, r=parseFloat($("rN").value)||0,
+        yrs=parseFloat($("yN").value)||0, s=parseFloat($("sN").value)||0;
+  const i=r/100/12, n=Math.round(yrs*12);
+  let fv=0, invested=0, monthly=P;
+  for(let m=1;m<=n;m++){
+    if(m>1 && (m-1)%12===0) monthly*=(1+s/100);
+    invested+=monthly;
+    fv=(fv+monthly)*(1+i);
+  }
+  const gain=fv-invested;
+  $("oInv").textContent=fmtINR(invested);
+  $("oGain").textContent=fmtINR(gain);
+  $("oFV").textContent=fmtINR(fv);
+  const pct=fv>0?invested/fv*100:100;
+  setDonut("donut",pct,Math.round(100-pct)+"%","is growth");
+  $("oNote").textContent=`Your money multiplies ${(fv/Math.max(invested,1)).toFixed(1)}× in ${yrs} years`;
+}
+bindPair("pN","pR",calc);bindPair("rN","rR",calc);bindPair("yN","yR",calc);bindPair("sN","sR",calc);
+calc();
+</script>
+</body>
+</html>
