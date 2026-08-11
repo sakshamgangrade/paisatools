@@ -55,7 +55,7 @@ AdSense won't approve a `github.io` subdomain, so do this before monetizing:
    - Four `A` records: name `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
 4. Back in GitHub Pages settings, tick **Enforce HTTPS** (appears after DNS propagates, up to 24h).
 5. Update the placeholder domain inside the site files. Easiest: tell me your domain and I'll update all canonicals/sitemap/robots and re-zip; or edit on GitHub, or run locally:
-   `sed -i '' 's/www.paisatools.in/www.yourdomain.in/g' *.html sitemap.xml robots.txt`
+   `sed -i '' 's/paisatools.app/www.yourdomain.in/g' *.html sitemap.xml robots.txt`
 
 ### Step 7 — Switch on the money engine
 Follow `MONETIZATION.md` in this folder: Google Search Console (day 1), content publishing (weekly), AdSense application (week 3–4), affiliate links. The open-source repo actually HELPS here: a public GitHub with stars is a credibility signal, contributors keep rates updated for you, and "open source & privacy-first" is a marketing angle none of the big calculator sites have.

@@ -30,7 +30,7 @@ All tax/rate data verified against Budget 2026 (slabs unchanged) and the Jul–S
    ```bash
    cd paisatools
    # macOS: sed -i '' | Linux: sed -i
-   sed -i '' 's/www.paisatools.in/yourdomain.in/g' *.html sitemap.xml robots.txt
+   sed -i '' 's/paisatools.app/yourdomain.in/g' *.html sitemap.xml robots.txt
    ```
 6. Set up the email alias (hello@yourdomain) — Cloudflare Email Routing is free.
 

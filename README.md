@@ -2,7 +2,7 @@
 
 **Free, fast, open-source financial calculators for India.** No signup, no tracking of your inputs, no dependencies — every page is a single self-contained HTML file that works offline.
 
-**Live site:** https://sakshamgangrade.github.io/paisatools/ *(update after enabling GitHub Pages)*
+**Live site:** https://paisatools.app *(update after enabling GitHub Pages)*
 
 ## Calculators
 
@@ -37,8 +37,8 @@ cd paisatools && open index.html
 Works on any static host: GitHub Pages (Settings → Pages → deploy from `main`), Cloudflare Pages, Netlify, Vercel. Then replace the placeholder domain in canonicals:
 
 ```bash
-sed -i '' 's/www.paisatools.in/yourdomain.in/g' *.html sitemap.xml robots.txt   # macOS
-sed -i 's/www.paisatools.in/yourdomain.in/g' *.html sitemap.xml robots.txt      # Linux
+sed -i '' 's/paisatools.app/yourdomain.in/g' *.html sitemap.xml robots.txt   # macOS
+sed -i 's/paisatools.app/yourdomain.in/g' *.html sitemap.xml robots.txt      # Linux
 ```
 
 ## Contributing
